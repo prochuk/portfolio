@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Roman Prochuk — Video Editor & Director of Editing</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg: #0a0a0a;
+            --text: #e0e0e0;
+            --text-dim: rgba(255,255,255,0.5);
+            --accent: #fff;
+            --border: rgba(255,255,255,0.08);
+            --radius: 8px;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        .page {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 0 60px;
+        }
+
+        /* ─── Hero ─── */
+        .hero {
+            padding: 120px 0 0;
+            position: relative;
+            min-height: 480px;
+        }
+
+        .hero-photo {
+            position: absolute;
+            top: 100px;
+            right: 0;
+            width: 300px;
+            height: 300px;
+        }
+
+        .hero-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 3px solid rgba(255,255,255,0.08);
+        }
+
+        .hero-text { max-width: 640px; }
+
+        .hero-role {
+            font-family: 'Roboto', sans-serif;
+            font-weight: 600;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: rgba(255,255,255,0.35);
+            margin-bottom: 20px;
+        }
+
+        .hero-name {
+            font-family: 'Roboto', sans-serif;
+            font-weight: 700;
+            font-size: 64px;
+            line-height: 1.05;
+            color: var(--accent);
+            letter-spacing: -2px;
+        }
+
+        .hero-sub {
+            margin-top: 32px;
+            font-weight: 300;
+            font-size: 18px;
+            line-height: 1.75;
+            color: rgba(255,255,255,0.6);
+            max-width: 520px;
+        }
+
+        .hero-tags {
+            margin-top: 28px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .hero-tag {
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 0.04em;
+            color: rgba(255,255,255,0.55);
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 100px;
+            padding: 7px 18px;
+            transition: border-color 0.3s, color 0.3s;
+        }
+
+        .hero-tag:hover {
+            border-color: rgba(255,255,255,0.3);
+            color: rgba(255,255,255,0.8);
+        }
+
+        .sep {
+            border: none;
+            border-top: 1px solid var(--border);
+            margin: 88px 0 0;
+        }
+
+        /* ─── Works ─── */
+        .works { margin-top: 80px; }
+
+        .section-title {
+            font-family: 'Roboto', sans-serif;
+            font-weight: 700;
+            font-size: 44px;
+            line-height: 1.15;
+            color: var(--accent);
+            letter-spacing: -0.5px;
+            margin-bottom: 48px;
+        }
+
+        /* Video grids */
+        .grid-vertical {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .grid-wide {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        /* Thumbnail card (both YT and IG) */
+        .card {
+            position: relative;
+            overflow: hidden;
+            border-radius: var(--radius);
+            background: #141414;
+            cursor: pointer;
+        }
+
+        .card-vertical { aspect-ratio: 9 / 16; }
+        .card-wide { aspect-ratio: 16 / 9; }
+
+        .card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.4s ease, filter 0.4s ease;
+            filter: brightness(0.8);
+        }
+
+        .card:hover img {
+            transform: scale(1.05);
+            filter: brightness(1);
+        }
+
+        /* Instagram card — live embed preview */
+        .card[data-type="ig"] {
+            background: #111;
+        }
+
+        .card[data-type="ig"] .badge {
+            z-index: 5;
+        }
+
+        .ig-preview {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+        }
+
+        .ig-preview iframe {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            border: none;
+            transform: scale(1.85);
+            transform-origin: 50% 32%;
+            pointer-events: none;
+        }
+
+        /* Click overlay sits above iframe so card click works */
+        .ig-click {
+            position: absolute;
+            inset: 0;
+            z-index: 3;
+            cursor: pointer;
+        }
+
+        /* YouTube vertical card — live embed preview */
+        .card-vertical[data-type="yt"] {
+            background: #111;
+        }
+
+        .card-vertical[data-type="yt"] .badge {
+            z-index: 5;
+        }
+
+        .yt-preview {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+        }
+
+        .yt-preview iframe {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            border: none;
+            transform: scale(2.2);
+            transform-origin: 50% 50%;
+            pointer-events: none;
+        }
+
+        /* Click overlay for YT vertical cards */
+        .yt-click {
+            position: absolute;
+            inset: 0;
+            z-index: 3;
+            cursor: pointer;
+        }
+
+        /* Play icon overlay */
+        .card::after {
+            content: '';
+            position: absolute;
+            top: 50%; left: 50%;
+            width: 52px; height: 52px;
+            transform: translate(-50%, -50%);
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            border: 2px solid rgba(255,255,255,0.25);
+            transition: background 0.3s, border-color 0.3s;
+            /* triangle */
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M8 5v14l11-7z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: 55% center;
+            background-size: 22px;
+            z-index: 4;
+        }
+
+        .card:hover::after {
+            background-color: rgba(255,255,255,0.25);
+            border-color: rgba(255,255,255,0.45);
+        }
+
+        /* Hide generic play button on cards with embedded previews */
+        .card[data-type="ig"]::after,
+        .card[data-type="yt"].card-vertical::after {
+            display: none;
+        }
+
+        /* Source badge */
+        .card .badge {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.7);
+            background: rgba(0,0,0,0.6);
+            padding: 4px 8px;
+            border-radius: 4px;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        /* ─── Lightbox ─── */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0,0,0,0.95);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .lightbox.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 24px;
+            right: 32px;
+            width: 44px;
+            height: 44px;
+            border: none;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+            z-index: 1001;
+        }
+
+        .lightbox-close:hover { background: rgba(255,255,255,0.2); }
+
+        .lightbox-close svg {
+            width: 20px;
+            height: 20px;
+            stroke: #fff;
+            stroke-width: 2;
+            fill: none;
+        }
+
+        .lightbox-content {
+            width: 90vw;
+            max-width: 480px;
+            max-height: 85vh;
+        }
+
+        .lightbox-content.wide {
+            max-width: 860px;
+        }
+
+        .lightbox-content iframe {
+            width: 100%;
+            border: none;
+            border-radius: 12px;
+            background: #111;
+        }
+
+        .lightbox-content iframe.vertical {
+            aspect-ratio: 9 / 16;
+            max-height: 85vh;
+        }
+
+        .lightbox-content iframe.horizontal {
+            aspect-ratio: 16 / 9;
+        }
+
+        /* ─── Two-column sections ─── */
+        .section { margin-top: 96px; }
+
+        .section-row {
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            gap: 0 64px;
+        }
+
+        .section-label {
+            font-family: 'Roboto', sans-serif;
+            font-weight: 700;
+            font-size: 44px;
+            line-height: 1.15;
+            color: var(--accent);
+            letter-spacing: -0.5px;
+        }
+
+        .section-body {
+            font-weight: 300;
+            font-size: 16px;
+            line-height: 1.75;
+            color: rgba(255,255,255,0.72);
+        }
+
+        .section-body p { margin-bottom: 16px; }
+        .section-body p:last-child { margin-bottom: 0; }
+
+        .section-body ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .section-body ul li {
+            padding-left: 20px;
+            position: relative;
+            margin-bottom: 8px;
+            font-weight: 400;
+        }
+
+        .section-body ul li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 10px;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.2);
+        }
+
+        /* ─── Skills Grid ─── */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 28px 48px;
+        }
+        .skill-group h4 {
+            font-family: 'Roboto', sans-serif;
+            font-weight: 600;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: rgba(255,255,255,0.5);
+            margin: 0 0 8px 0;
+        }
+        .skill-group p {
+            margin: 0;
+            font-size: 15px;
+            line-height: 1.6;
+            color: rgba(255,255,255,0.8);
+        }
+
+        /* ─── Strengths ─── */
+        .strengths-sublabel {
+            font-family: 'Roboto', sans-serif;
+            font-weight: 700;
+            font-size: 28px;
+            line-height: 1.3;
+            color: rgba(255,255,255,0.35);
+            margin-top: 12px;
+        }
+
+        /* ─── Contact ─── */
+        .contact-section {
+            margin-top: 88px;
+            padding-bottom: 100px;
+        }
+
+        .contact-list {
+            font-size: 16px;
+            line-height: 1.75;
+            color: rgba(255,255,255,0.8);
+        }
+
+        .contact-item { margin-bottom: 24px; }
+        .contact-item:last-child { margin-bottom: 0; }
+
+        .contact-item-label {
+            color: rgba(255,255,255,0.3);
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            margin-bottom: 2px;
+        }
+
+        .contact-list a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            border-bottom: 1px solid rgba(255,255,255,0.12);
+            padding-bottom: 1px;
+            transition: color 0.25s, border-color 0.25s;
+        }
+
+        .contact-list a:hover {
+            color: #fff;
+            border-color: rgba(255,255,255,0.5);
+        }
+
+        /* ─── Responsive ─── */
+        @media (max-width: 1024px) {
+            .page { padding: 0 40px; }
+            .hero-name { font-size: 52px; }
+            .hero-photo { width: 240px; height: 240px; top: 100px; }
+            .section-title, .section-label { font-size: 38px; }
+            .strengths-sublabel { font-size: 24px; }
+        }
+
+        @media (max-width: 768px) {
+            .page { padding: 0 24px; }
+
+            .hero { padding-top: 60px; min-height: auto; }
+            .hero-photo {
+                position: relative;
+                top: 0; right: 0;
+                width: 180px; height: 180px;
+                margin-bottom: 28px;
+            }
+            .hero-name { font-size: 44px; letter-spacing: -1px; }
+            .hero-role { font-size: 12px; letter-spacing: 2px; margin-bottom: 14px; }
+            .hero-sub { font-size: 16px; }
+
+            .section-title, .section-label { font-size: 32px; }
+            .strengths-sublabel { font-size: 20px; }
+
+            .grid-vertical { grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 10px; }
+            .grid-wide { grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+
+            .section { margin-top: 56px; }
+            .sep { margin: 56px 0 0; }
+
+            .section-row {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .section-body { font-size: 15px; }
+            .skills-grid { grid-template-columns: 1fr; gap: 20px; }
+
+            .card::after { width: 40px; height: 40px; background-size: 18px; }
+
+            .lightbox-content { width: 95vw; }
+        }
+
+        @media (max-width: 480px) {
+            .page { padding: 0 16px; }
+            .hero-photo { width: 140px; height: 140px; }
+            .hero-name { font-size: 36px; }
+            .section-title, .section-label { font-size: 28px; }
+            .card::after { width: 34px; height: 34px; background-size: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="page">
+
+    <!-- Hero -->
+    <div class="hero">
+        <div class="hero-photo">
+            <img src="portfolio-photo.jpg" alt="Roman Prochuk">
+        </div>
+        <div class="hero-text">
+            <div class="hero-role">Video Editor &amp; Director of Editing</div>
+            <h1 class="hero-name">Roman<br>Prochuk</h1>
+            <div class="hero-sub">
+                I edit video professionally for over 6 years. Reels, commercials, documentaries, narrative series — end-to-end, from raw footage to final delivery.
+            </div>
+            <div class="hero-tags">
+                <span class="hero-tag">Short-form &amp; Reels</span>
+                <span class="hero-tag">Commercials</span>
+                <span class="hero-tag">Documentaries</span>
+                <span class="hero-tag">Narrative Series</span>
+                <span class="hero-tag">AI &amp; Generative VFX</span>
+            </div>
+        </div>
+        <hr class="sep" style="margin-top:56px">
+    </div>
+
+    <!-- Works -->
+    <div class="works">
+        <div class="section-title">Selected Works</div>
+
+        <!-- Row 1: 4 Instagram Reels (vertical) -->
+        <div class="grid-vertical">
+            <div class="card card-vertical" data-type="ig" data-src="https://www.instagram.com/reel/DTfqqCZCN2c/embed/">
+                <div class="ig-preview"><iframe src="https://www.instagram.com/reel/DTfqqCZCN2c/embed/" loading="lazy"></iframe></div>
+                <div class="ig-click"></div>
+                <span class="badge">Instagram</span>
+            </div>
+            <div class="card card-vertical" data-type="ig" data-src="https://www.instagram.com/reel/DIWB9WWt-yx/embed/">
+                <div class="ig-preview"><iframe src="https://www.instagram.com/reel/DIWB9WWt-yx/embed/" loading="lazy"></iframe></div>
+                <div class="ig-click"></div>
+                <span class="badge">Instagram</span>
+            </div>
+            <div class="card card-vertical" data-type="ig" data-src="https://www.instagram.com/reel/DLe863CMVRM/embed/">
+                <div class="ig-preview"><iframe src="https://www.instagram.com/reel/DLe863CMVRM/embed/" loading="lazy"></iframe></div>
+                <div class="ig-click"></div>
+                <span class="badge">Instagram</span>
+            </div>
+            <div class="card card-vertical" data-type="ig" data-src="https://www.instagram.com/reel/DIlRHa3toez/embed/">
+                <div class="ig-preview"><iframe src="https://www.instagram.com/reel/DIlRHa3toez/embed/" loading="lazy"></iframe></div>
+                <div class="ig-click"></div>
+                <span class="badge">Instagram</span>
+            </div>
+        </div>
+
+        <!-- Row 2: mixed vertical -->
+        <div class="grid-vertical">
+            <div class="card card-vertical" data-type="ig" data-src="https://www.instagram.com/reel/DRO3QmZDP-B/embed/">
+                <div class="ig-preview"><iframe src="https://www.instagram.com/reel/DRO3QmZDP-B/embed/" loading="lazy"></iframe></div>
+                <div class="ig-click"></div>
+                <span class="badge">Instagram</span>
+            </div>
+            <div class="card card-vertical" data-type="yt" data-src="https://www.youtube-nocookie.com/embed/SM2jJtH8Q6Q?autoplay=1">
+                <div class="yt-preview"><iframe src="https://www.youtube-nocookie.com/embed/SM2jJtH8Q6Q" loading="lazy"></iframe></div>
+                <div class="yt-click"></div>
+                <span class="badge">YouTube</span>
+            </div>
+            <div class="card card-vertical" data-type="yt" data-src="https://www.youtube-nocookie.com/embed/EuRQa-gt7bY?autoplay=1">
+                <div class="yt-preview"><iframe src="https://www.youtube-nocookie.com/embed/EuRQa-gt7bY" loading="lazy"></iframe></div>
+                <div class="yt-click"></div>
+                <span class="badge">YouTube</span>
+            </div>
+            <div class="card card-vertical" data-type="yt" data-src="https://www.youtube-nocookie.com/embed/F-jDscNg0oo?autoplay=1">
+                <div class="yt-preview"><iframe src="https://www.youtube-nocookie.com/embed/F-jDscNg0oo" loading="lazy"></iframe></div>
+                <div class="yt-click"></div>
+                <span class="badge">YouTube</span>
+            </div>
+        </div>
+
+        <!-- Row 3: 3 YouTube horizontal -->
+        <div class="grid-wide">
+            <div class="card card-wide" data-type="yt" data-src="https://www.youtube-nocookie.com/embed/9LhBAIlXrZ0?autoplay=1" data-orientation="wide">
+                <img src="https://img.youtube.com/vi/9LhBAIlXrZ0/hqdefault.jpg" alt="Video">
+                <span class="badge">YouTube</span>
+            </div>
+            <div class="card card-wide" data-type="yt" data-src="https://www.youtube-nocookie.com/embed/x8SplaZV6Ms?autoplay=1" data-orientation="wide">
+                <img src="https://img.youtube.com/vi/x8SplaZV6Ms/hqdefault.jpg" alt="Video">
+                <span class="badge">YouTube</span>
+            </div>
+            <div class="card card-wide" data-type="yt" data-src="https://www.youtube-nocookie.com/embed/0JgJzAjMmSI?autoplay=1" data-orientation="wide">
+                <img src="https://img.youtube.com/vi/0JgJzAjMmSI/hqdefault.jpg" alt="Video">
+                <span class="badge">YouTube</span>
+            </div>
+        </div>
+
+        <!-- Row 4: 3 YouTube horizontal -->
+        <div class="grid-wide">
+            <div class="card card-wide" data-type="yt" data-src="https://www.youtube-nocookie.com/embed/tgf2TeARmIg?autoplay=1" data-orientation="wide">
+                <img src="https://img.youtube.com/vi/tgf2TeARmIg/hqdefault.jpg" alt="Video">
+                <span class="badge">YouTube</span>
+            </div>
+            <div class="card card-wide" data-type="yt" data-src="https://www.youtube-nocookie.com/embed/oymWMqzieAY?autoplay=1&start=27" data-orientation="wide">
+                <img src="https://img.youtube.com/vi/oymWMqzieAY/hqdefault.jpg" alt="Video">
+                <span class="badge">YouTube</span>
+            </div>
+            <div class="card card-wide" data-type="yt" data-src="https://www.youtube-nocookie.com/embed/cQYFj6QFz9s?autoplay=1" data-orientation="wide">
+                <img src="https://img.youtube.com/vi/cQYFj6QFz9s/hqdefault.jpg" alt="Video">
+                <span class="badge">YouTube</span>
+            </div>
+        </div>
+    </div>
+
+    <hr class="sep">
+
+    <!-- About -->
+    <div class="section">
+        <div class="section-row">
+            <div class="section-label">About</div>
+            <div class="section-body">
+                <p>I'm a video editor and director of editing based in Ukraine. For 6+ years I've been working across formats — from 15-second Reels to feature-length documentaries. I handle the full post-production cycle: editing, color grading, sound design, motion graphics.</p>
+                <p>My focus is retention. I structure every project so the viewer stays from the first frame to the last. Tight pacing, clean storytelling, no filler.</p>
+            </div>
+        </div>
+    </div>
+
+    <hr class="sep">
+
+    <!-- What I Work With -->
+    <div class="section">
+        <div class="section-row">
+            <div class="section-label">Tools</div>
+            <div class="section-body">
+                <div class="skills-grid">
+                    <div class="skill-group">
+                        <h4>Editing</h4>
+                        <p>DaVinci Resolve · Premiere Pro · Final Cut Pro</p>
+                    </div>
+                    <div class="skill-group">
+                        <h4>Motion & VFX</h4>
+                        <p>After Effects · Tracking · Rotoscoping · Motion graphics</p>
+                    </div>
+                    <div class="skill-group">
+                        <h4>Color & Sound</h4>
+                        <p>Color grading · Sound design · Mixing & mastering</p>
+                    </div>
+                    <div class="skill-group">
+                        <h4>Formats</h4>
+                        <p>Reels · Commercials · Documentaries · Reality · Vertical series</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <hr class="sep">
+
+    <!-- AI & Generative -->
+    <div class="section">
+        <div class="section-row">
+            <div>
+                <div class="section-label">AI &amp;<br>Generative</div>
+                <div class="strengths-sublabel">Workflows</div>
+            </div>
+            <div class="section-body">
+                <p>I actively integrate AI into my production pipeline. I build custom ComfyUI workflows — generative video, upscaling, inpainting, rotoscoping — and plug them directly into real projects, not experiments.</p>
+                <p>This lets me produce VFX-level results (style transfers, background replacements, scene extensions, AI compositing) without a dedicated VFX team. I stay on top of new models and tools as they come out and put them to work immediately.</p>
+            </div>
+        </div>
+    </div>
+
+    <hr class="sep">
+
+    <!-- Contact -->
+    <div class="contact-section">
+        <div class="section-row">
+            <div class="section-label">Contact</div>
+            <div class="contact-list">
+                <div class="contact-item">
+                    <div class="contact-item-label">Phone</div>
+                    <a href="tel:+380977569398">+380 97 756 93 98</a>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-item-label">Email</div>
+                    <a href="mailto:mr.prochuk@gmail.com">mr.prochuk@gmail.com</a>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-item-label">Telegram</div>
+                    <a href="https://t.me/prochuk" target="_blank" rel="noopener">@prochuk</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox">
+    <button class="lightbox-close" id="lightbox-close">
+        <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+    <div class="lightbox-content" id="lightbox-content"></div>
+</div>
+
+<script>
+(function() {
+    var lb = document.getElementById('lightbox');
+    var lbContent = document.getElementById('lightbox-content');
+    var lbClose = document.getElementById('lightbox-close');
+
+    document.querySelectorAll('.card').forEach(function(card) {
+        card.addEventListener('click', function() {
+            var src = card.dataset.src;
+            var type = card.dataset.type;
+            var orientation = card.dataset.orientation || 'vertical';
+
+            var cls = orientation === 'wide' ? 'horizontal' : 'vertical';
+            lbContent.className = 'lightbox-content' + (orientation === 'wide' ? ' wide' : '');
+            lbContent.innerHTML = '<iframe src="' + src + '" class="' + cls + '" allowfullscreen allow="autoplay; encrypted-media"></iframe>';
+            lb.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+    });
+
+    function closeLightbox() {
+        lb.classList.remove('active');
+        document.body.style.overflow = '';
+        lbContent.innerHTML = '';
+    }
+
+    lbClose.addEventListener('click', closeLightbox);
+    lb.addEventListener('click', function(e) {
+        if (e.target === lb) closeLightbox();
+    });
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') closeLightbox();
+    });
+})();
+</script>
+
+</body>
+</html>
